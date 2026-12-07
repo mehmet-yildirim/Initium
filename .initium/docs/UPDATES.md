@@ -20,6 +20,29 @@ See [sync-guide.md](sync-guide.md) for the full guide, and
 
 ---
 
+## v1.7.8 — Rename Cursor to Grok Build in current docs
+
+**Date:** 2026-12-07
+**Commit:** (set by release)
+**Severity:** PATCH (docs)
+
+### Why
+- The desktop product formerly called Cursor is now [Grok Build](https://grok.com/build).
+  Current guides, README, and agent docs use the new name.
+
+### What stayed the same
+- Project config is still `.cursor/` (rules, hooks, MCP). Do not rename that directory.
+- Container `AGENT_CLI=cursor` and the `cursor` CLI binary name are unchanged.
+- Older entries in this file keep the name that was current when they were written.
+- Vendored skills that distinguish Cursor hooks from Grok Build hooks are unchanged.
+
+### Updated Files
+- README, onboarding, AI workflow, team, existing-project, CONTRIBUTING, `AGENTS.md`
+- `.initium/docs/guardrails.md`, `docker-agent.md`, `sync-guide.md`, `subagents.md`
+- Slash-command copies that named the editor (`codegraph`, `skill`)
+
+---
+
 ## v1.7.7 — Attach release assets at create time (immutable releases)
 
 **Date:** 2026-11-19

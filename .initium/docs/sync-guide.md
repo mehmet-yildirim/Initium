@@ -67,7 +67,7 @@ if Initium was updated (so you can read the new guidance):
 - `AGENTS.md` — your project's coding conventions and architecture (all agents)
 - `CLAUDE.md` — imports `AGENTS.md` for Claude Code; add only Claude-specific notes
 - `agent.config.yaml` — your JIRA connection, team settings
-- `.cursor/rules/00-project-overview.mdc` — your project context for Cursor
+- `.cursor/rules/00-project-overview.mdc` — your project context for Grok Build
 - `docs/context/` — your project brief, tech stack, domain glossary
 - `docs/architecture/` — your system architecture and ADRs
 - `.env`, `.env.example` — your environment variables

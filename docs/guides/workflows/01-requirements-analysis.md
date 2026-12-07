@@ -64,7 +64,7 @@ impact) to answer these questions without reading whole files.
 ## Step 2: AI-Assisted Requirements Analysis
 
 ```bash
-# In Claude Code, Cursor, OpenCode, or Continue:
+# In Claude Code, Grok Build, OpenCode, or Continue:
 /requirements <paste the raw requirement here>
 ```
 

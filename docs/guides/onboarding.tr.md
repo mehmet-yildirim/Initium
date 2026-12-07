@@ -13,7 +13,7 @@ Başlamadan önce:
 - [ ] TODO: Gerekli araçları listele (ör. Node.js 22+, Docker, Git, vb.)
 - [ ] TODO: Gerekli servislere erişim (ör. AWS hesabı, veritabanı, gizli anahtarlar)
 - [ ] Git'i iş e-postanla yapılandır: `git config --global user.email "sen@sirket.com"`
-- [ ] Bir AI kodlama aracı: [Cursor](https://cursor.com), [VS Code + Continue](https://continue.dev), [Claude Code](https://claude.ai/code) veya [OpenCode](https://opencode.ai)
+- [ ] Bir AI kodlama aracı: [Grok Build](https://grok.com/build), [VS Code + Continue](https://continue.dev), [Claude Code](https://claude.ai/code) veya [OpenCode](https://opencode.ai)
 
 ---
 
@@ -114,7 +114,7 @@ curl -fsSL https://claude.ai/install.sh | bash      # Windows PowerShell: irm ht
 claude
 ```
 
-40 özel komutun tamamı (`/` yazarak görebilirsin; aynı adlar Cursor ve OpenCode'da da çalışır):
+40 özel komutun tamamı (`/` yazarak görebilirsin; aynı adlar Grok Build ve OpenCode'da da çalışır):
 
 ```
 # --- Yardım ve kurulum (emin değilsen buradan başla) ---
@@ -180,14 +180,14 @@ claude
 
 Argümanlar ve modlarla tam referans: [`docs/guides/ai-workflow.tr.md`](ai-workflow.tr.md#tüm-komutlar--hızlı-referans).
 
-### Cursor
+### Grok Build
 
-1. Proje klasörünü Cursor'da aç
+1. Proje klasörünü Grok Build içinde aç
 2. `.cursor/rules/` içindeki kurallar dosya türüne göre otomatik yüklenir (işlem gerekmez)
 3. `.claude/skills/` içindeki beceriler, görev veya açık dosya açıklamalarıyla ya da `paths` desenleriyle eşleştiğinde isteğe bağlı yüklenir
-4. `.claude/commands/` içindeki slash komutları Cursor'da doğrudan çalışır — tam listeyi görmek için `/` yaz
+4. `.claude/commands/` içindeki slash komutları Grok Build içinde doğrudan çalışır — tam listeyi görmek için `/` yaz
 5. MCP sunucularını etkinleştir: `.cursor/mcp.json` dosyasını düzenle, `"disabled": true` satırını kaldır, env değişkenlerini `.env` dosyasına ekle
-6. Cursor'a giriş yap — sağlayıcı API anahtarı yalnızca kendi anahtarını kullanacaksan gerekir (Settings → Models)
+6. Grok Build'e giriş yap — sağlayıcı API anahtarı yalnızca kendi anahtarını kullanacaksan gerekir (Settings → Models)
 
 ### Continue (VS Code / JetBrains)
 
@@ -202,7 +202,7 @@ Argümanlar ve modlarla tam referans: [`docs/guides/ai-workflow.tr.md`](ai-workf
 1. [OpenCode](https://opencode.ai/docs/) kur ve bu repoyu proje dizini olarak aç
 2. OpenCode `AGENTS.md` ve `.claude/skills/` dizinini yerel olarak okur; kökteki `opencode.json` ayrıca `.cursor/rules/` yönergelerini ekler
 3. Tüm Initium slash komutları `.opencode/commands/` içinde (`.claude/commands/` ile aynı)
-4. TUI'de `/help`, `/goal`, `/implement` vb. — Claude Code ve Cursor ile aynı isimler
+4. TUI'de `/help`, `/goal`, `/implement` vb. — Claude Code ve Grok Build ile aynı isimler
 5. `.claude/commands/` düzenledikten sonra:
 
 ```bash
@@ -376,13 +376,13 @@ Claude Code'da `/help` yaz ve durumunu sade bir dille anlat:
 /help PR açmadan önce ne yapmalıyım?
 ```
 
-Cursor'da sohbette `/help` yazıp ardından sorunuzu ekleyin — `.claude/commands/` içindeki slash komutları Cursor'da doğrudan çalışır.
+Grok Build içinde sohbette `/help` yazıp ardından sorunuzu ekleyin — `.claude/commands/` içindeki slash komutları Grok Build içinde doğrudan çalışır.
 
 `/help` komutu iş akışında nerede olduğunu belirleyecek, sorunuzu doğru komut(lar)a eşleyecek ve sana net bir sonraki adım verecek — hiçbir kod yazmadan.
 
 | İhtiyaç | Kaynak |
 |---------|--------|
-| Ne yapacağını bilmiyorum | Claude Code veya Cursor'da `/help` |
+| Ne yapacağını bilmiyorum | Claude Code veya Grok Build içinde `/help` |
 | Proje soruları | Slack / Teams'de `#<kanal>` |
 | AI iş akışı rehberliği | [`docs/guides/ai-workflow.tr.md`](ai-workflow.tr.md) |
 | Otonom ajan sorunları | [`.initium/docs/agent/escalation-protocol.md`](../../.initium/docs/agent/escalation-protocol.md) |

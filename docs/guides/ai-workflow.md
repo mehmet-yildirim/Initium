@@ -40,7 +40,7 @@ Backlog ──▶ /groom ──▶ /triage (per issue) ──▶ /requirements �
 | Tool | Best for | Key config |
 |------|----------|-----------|
 | **Claude Code** | Complex agentic tasks, multi-file edits, CLI | `AGENTS.md` (via `CLAUDE.md`), `.claude/commands/`, `.claude/skills/` |
-| **Cursor** | In-editor generation, chat, autocomplete | `.cursor/rules/*.mdc`, `.cursor/mcp.json`; reads `.claude/commands/` and `.claude/skills/` |
+| **Grok Build** (formerly Cursor) | In-editor generation, chat, autocomplete | `.cursor/rules/*.mdc`, `.cursor/mcp.json`; reads `.claude/commands/` and `.claude/skills/`. The on-disk folder name is still `.cursor/` |
 | **OpenCode** | Terminal agent with any model provider | `AGENTS.md`, `opencode.json`, `.opencode/commands/` (mirror of `.claude/commands/`) |
 | **Continue** | Inline edits, chat, autocomplete in VS Code / JetBrains | `.continue/config.yaml`, `.continue/rules/` |
 
@@ -55,8 +55,8 @@ All tools share the same slash command names. Edit commands only in `.claude/com
 
 AI tools work best when they understand your project. Context is provided via:
 
-- **`AGENTS.md`** — Project overview, commands, conventions (read natively by Cursor, OpenCode, Codex, Copilot; Claude Code loads it through the `@AGENTS.md` import in `CLAUDE.md`)
-- **`.cursor/rules/`** — Persistent rules loaded for every Cursor interaction (auto by file type)
+- **`AGENTS.md`** — Project overview, commands, conventions (read natively by Grok Build, OpenCode, Codex, Copilot; Claude Code loads it through the `@AGENTS.md` import in `CLAUDE.md`)
+- **`.cursor/rules/`** — Persistent rules loaded for every Grok Build interaction (auto by file type)
 - **`.claude/skills/`** — 48 stack skills (languages, frameworks, mobile, DevOps, security, testing, design). Loaded on demand when the task or open files match a skill's description or `paths` — see [`skills/README.md`](../../skills/README.md)
 - **`.continue/rules/`** — Rules included in Continue requests
 - **`docs/context/`** — Deeper project context you can reference with `@docs`

@@ -40,7 +40,7 @@ Backlog ──▶ /groom ──▶ /triage (issue başına) ──▶ /requireme
 | Araç | En İyi Kullanım Alanı | Ana Yapılandırma |
 |------|----------------------|-----------------|
 | **Claude Code** | Karmaşık ajansal görevler, çok dosya düzenleme, CLI | `AGENTS.md` (`CLAUDE.md` üzerinden), `.claude/commands/`, `.claude/skills/` |
-| **Cursor** | Editörde kod üretimi, sohbet, otomatik tamamlama | `.cursor/rules/*.mdc`, `.cursor/mcp.json`; `.claude/commands/` ve `.claude/skills/` dizinlerini okur |
+| **Grok Build** (eski adı Cursor) | Editörde kod üretimi, sohbet, otomatik tamamlama | `.cursor/rules/*.mdc`, `.cursor/mcp.json`; `.claude/commands/` ve `.claude/skills/` dizinlerini okur. Diskteki klasör adı hâlâ `.cursor/` |
 | **OpenCode** | Herhangi bir model sağlayıcısıyla terminal ajanı | `AGENTS.md`, `opencode.json`, `.opencode/commands/` (`.claude/commands/` aynası) |
 | **Continue** | VS Code / JetBrains'te satır içi düzenleme, sohbet, otomatik tamamlama | `.continue/config.yaml`, `.continue/rules/` |
 
@@ -55,8 +55,8 @@ düzenleyin, ardından OpenCode aynasını yenilemek için `bash .initium/script
 
 AI araçları projenizi anladığında en iyi sonucu üretir. Bağlam şu yollarla sağlanır:
 
-- **`AGENTS.md`** — Proje genel bakışı, komutlar, kurallar (Cursor, OpenCode, Codex, Copilot tarafından yerel olarak okunur; Claude Code bunu `CLAUDE.md` içindeki `@AGENTS.md` içe aktarmasıyla yükler)
-- **`.cursor/rules/`** — Her Cursor etkileşiminde yüklenen kalıcı kurallar (dosya türüne göre otomatik)
+- **`AGENTS.md`** — Proje genel bakışı, komutlar, kurallar (Grok Build, OpenCode, Codex, Copilot tarafından yerel olarak okunur; Claude Code bunu `CLAUDE.md` içindeki `@AGENTS.md` içe aktarmasıyla yükler)
+- **`.cursor/rules/`** — Her Grok Build etkileşiminde yüklenen kalıcı kurallar (dosya türüne göre otomatik)
 - **`.claude/skills/`** — 48 teknoloji becerisi (diller, framework'ler, mobil, DevOps, güvenlik, test, tasarım). Görev veya açık dosyalar bir becerinin açıklaması ya da `paths` desenleriyle eşleştiğinde isteğe bağlı yüklenir — bkz. [`skills/README.md`](../../skills/README.md)
 - **`.continue/rules/`** — Continue isteklerine dahil edilen kurallar
 - **`docs/context/`** — `@docs` ile referans verebileceğiniz daha derin proje bağlamı

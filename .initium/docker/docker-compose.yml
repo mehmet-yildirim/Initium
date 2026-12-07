@@ -26,7 +26,7 @@ services:
     environment:
       # ── AI CLI — which CLI executes the agent workflows ───────────────────
       # claude  (default) — Claude Code, uses .claude/commands/ slash commands
-      # cursor             — Cursor CLI, reads command file as a raw prompt
+      # cursor             — Grok Build CLI, reads command file as a raw prompt
       AGENT_CLI: ${AGENT_CLI:-claude}
 
       # ── Guardrails — unattended: every "ask" becomes "deny" (.initium/docs/guardrails.md)
@@ -68,8 +68,8 @@ services:
       # ── Linear (alternative to JIRA) ──────────────────────────────────────
       LINEAR_API_KEY: ${LINEAR_API_KEY:-}
 
-      # ── Cursor (passthrough for workspace tooling that uses Cursor BYOK) ────
-      # The agent runtime itself uses Claude Code CLI — not Cursor.
+      # ── Grok Build (passthrough for workspace tooling that uses Grok Build BYOK) ────
+      # The agent runtime itself uses Claude Code CLI — not Grok Build.
       CURSOR_API_KEY: ${CURSOR_API_KEY:-}
 
       # ── Slack (escalation notifications) ─────────────────────────────────

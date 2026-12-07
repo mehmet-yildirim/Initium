@@ -4,7 +4,7 @@
 
 A production-ready starter for **AI-Native agentic development** — from interactive human-guided coding all the way to a fully autonomous agent that pulls work from JIRA, validates domain relevance, and delivers Pull Requests without manual intervention.
 
-Supports [Cursor](https://cursor.sh), [Continue](https://continue.dev), [Claude Code](https://claude.ai/code), and [OpenCode](https://opencode.ai) out of the box.
+Supports [Grok Build](https://grok.com/build) (formerly Cursor), [Continue](https://continue.dev), [Claude Code](https://claude.ai/code), and [OpenCode](https://opencode.ai) out of the box. Grok Build still reads this repo's `.cursor/` directory.
 
 > **Turkish / Türkçe:** [README.tr.md](README.tr.md) · **AI Workflow:** [docs/guides/ai-workflow.md](docs/guides/ai-workflow.md)
 
@@ -15,9 +15,9 @@ Supports [Cursor](https://cursor.sh), [Continue](https://continue.dev), [Claude 
 | Layer | Config | Purpose |
 |-------|--------|---------|
 | **All agents** | `AGENTS.md` | Single source of project instructions (Claude Code loads it via `@AGENTS.md` in `CLAUDE.md`) |
-| **Agent Skills** | `.claude/skills/<name>/SKILL.md` | 48 skills (stacks, testing, accessibility + UI design) in the open Agent Skills format — loaded on demand by Claude Code, Cursor, and OpenCode |
+| **Agent Skills** | `.claude/skills/<name>/SKILL.md` | 48 skills (stacks, testing, accessibility + UI design) in the open Agent Skills format — loaded on demand by Claude Code, Grok Build, and OpenCode |
 | **Claude Code** | `CLAUDE.md`, `.claude/` | 40 slash commands, event hooks |
-| **Cursor** | `.cursor/rules/`, `.claude/skills/`, `.claude/commands/` | 6 base rules + shared skills and slash commands |
+| **Grok Build** (formerly Cursor) | `.cursor/rules/`, `.claude/skills/`, `.claude/commands/` | 6 base rules + shared skills and slash commands. Config directory is still `.cursor/` |
 | **OpenCode** | `opencode.json`, `.opencode/commands/` | Reads `AGENTS.md` and skills natively; slash commands synced from `.claude/commands/` |
 | **Continue** | `.continue/` | Multi-model setup, 48 skill rules generated from `.claude/skills/`, persistent guidelines |
 | **Autonomous Agent** | `agent.config.yaml`, `.initium/docs/agent/` | JIRA polling, domain triage, full dev loop, escalation system |
@@ -54,7 +54,7 @@ After setup, code with the AI loop:
 /requirements <your first feature>   →  /architect  →  /task plan  →  /implement  →  /qa  →  /deploy
 ```
 
-> **New to the project or unsure what to do?** Type `/help` in Claude Code or Cursor — the AI will guide you to the right command for your situation.
+> **New to the project or unsure what to do?** Type `/help` in Claude Code or Grok Build — the AI will guide you to the right command for your situation.
 
 ### Already have a repository?
 
@@ -168,9 +168,9 @@ Full walkthrough — conflicts, `AGENTS.md`/`CLAUDE.md`, CI, monorepos: [docs/gu
 │       └── on-stop.mjs                 # Session-end: warns about in-flight agent tasks
 │
 ├── .cursor/
-│   ├── prompts/                        # Cursor prompt files — mirror of Claude commands
+│   ├── prompts/                        # Grok Build prompt files — mirror of Claude commands
 │   ├── rules/
-│   │   ├── 00-project-overview.mdc    # ← CUSTOMIZE — always loaded by Cursor
+│   │   ├── 00-project-overview.mdc    # ← CUSTOMIZE — always loaded by Grok Build
 │   │   ├── 01-coding-standards.mdc
 │   │   ├── 02-architecture.mdc
 │   │   ├── 03-testing.mdc
@@ -398,7 +398,7 @@ JIRA / Linear / GitHub Issues
     ▼ Issue tracker: Done ✓ · Audit log written
 ```
 
-**Safety:** persistent state (resume on crash) · kill switch (`touch .agent/STOP`) · protected paths · JSONL audit trail · [global guardrails](.initium/docs/guardrails.md) enforced before every command, file read, and commit in Claude Code, Cursor, OpenCode, and git · [subagents](.initium/docs/agent/subagents.md) for `/loop` phases (and for `/review`, `/qa`, `/security-audit`) when the harness can spawn them
+**Safety:** persistent state (resume on crash) · kill switch (`touch .agent/STOP`) · protected paths · JSONL audit trail · [global guardrails](.initium/docs/guardrails.md) enforced before every command, file read, and commit in Claude Code, Grok Build, OpenCode, and git · [subagents](.initium/docs/agent/subagents.md) for `/loop` phases (and for `/review`, `/qa`, `/security-audit`) when the harness can spawn them
 
 **Human response commands** (post on GitHub issue or JIRA ticket):
 `AGENT_RESUME` · `AGENT_APPROVE_DESIGN` · `AGENT_APPROVE_DEPLOY` · `AGENT_CLARIFY: <text>` · `AGENT_SKIP_TASK` · `AGENT_REASSIGN` · `AGENT_ABANDON`
@@ -457,7 +457,7 @@ See [.initium/docs/agent/docker-agent.md](.initium/docs/agent/docker-agent.md) f
 
 ## Language & Framework Skills
 
-Skills provide deep, idiomatic guidance in the open [Agent Skills](https://agentskills.io) format. Claude Code, Cursor, and OpenCode load them on demand from `.claude/skills/` (only the description costs context until a skill is used); Continue requires uncommenting the generated rule in `.continue/config.yaml`.
+Skills provide deep, idiomatic guidance in the open [Agent Skills](https://agentskills.io) format. Claude Code, Grok Build, and OpenCode load them on demand from `.claude/skills/` (only the description costs context until a skill is used); Continue requires uncommenting the generated rule in `.continue/config.yaml`.
 
 | Category | Skills |
 |----------|--------|

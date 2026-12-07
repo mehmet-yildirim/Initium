@@ -2,7 +2,7 @@
 
 İnteraktif insan destekli geliştirmeden, JIRA backlog'undan iş alıp Pull Request teslim eden **tam otonom ajan moduna** kadar çalışan, AI-native yazılım geliştirme için üreteme hazır bir proje şablonu.
 
-[Cursor](https://cursor.sh), [Continue](https://continue.dev), [Claude Code](https://claude.ai/code) ve [OpenCode](https://opencode.ai) araçlarını kutudan çıkar çıkmaz destekler.
+[Grok Build](https://grok.com/build) (eski adı Cursor), [Continue](https://continue.dev), [Claude Code](https://claude.ai/code) ve [OpenCode](https://opencode.ai) araçlarını kutudan çıkar çıkmaz destekler. Grok Build bu depodaki `.cursor/` dizinini okumaya devam eder.
 
 > **English:** [README.md](README.md) · **AI İş Akışı:** [docs/guides/ai-workflow.tr.md](docs/guides/ai-workflow.tr.md)
 
@@ -13,9 +13,9 @@
 | Katman | Yapılandırma | Amaç |
 |--------|-------------|------|
 | **Tüm ajanlar** | `AGENTS.md` | Proje talimatlarının tek kaynağı (Claude Code bunu `CLAUDE.md` içindeki `@AGENTS.md` ile yükler) |
-| **Agent Skills** | `.claude/skills/<ad>/SKILL.md` | Açık Agent Skills formatında 48 beceri (yığınlar, test, erişilebilirlik + arayüz tasarımı) — Claude Code, Cursor ve OpenCode ihtiyaç anında yükler |
+| **Agent Skills** | `.claude/skills/<ad>/SKILL.md` | Açık Agent Skills formatında 48 beceri (yığınlar, test, erişilebilirlik + arayüz tasarımı) — Claude Code, Grok Build ve OpenCode ihtiyaç anında yükler |
 | **Claude Code** | `CLAUDE.md`, `.claude/` | 40 slash komutu, olay hook'ları |
-| **Cursor** | `.cursor/rules/`, `.claude/skills/`, `.claude/commands/` | 6 temel kural + paylaşılan beceriler ve slash komutları |
+| **Grok Build** (eski adı Cursor) | `.cursor/rules/`, `.claude/skills/`, `.claude/commands/` | 6 temel kural + paylaşılan beceriler ve slash komutları. Yapılandırma dizini hâlâ `.cursor/` |
 | **OpenCode** | `opencode.json`, `.opencode/commands/` | `AGENTS.md` ve becerileri yerel okur; slash komutları `.claude/commands/` ile senkron |
 | **Continue** | `.continue/` | Çok-model yapılandırması, `.claude/skills/`'ten üretilen 48 beceri kuralı, kalıcı yönergeler |
 | **Kod grafı** | `agent.config.yaml → codegraph`, `/codegraph` | İsteğe bağlı yapısal kod indeksi (MCP) — ajan tüm dosyaları okumak yerine sembol ve çağıranları sorgular |
@@ -52,7 +52,7 @@ Kurulumun ardından AI döngüsüyle kodlamaya başla:
 /requirements <ilk özelliğin>   →  /architect  →  /task plan  →  /implement  →  /qa  →  /deploy
 ```
 
-> **Projeye yeni misiniz veya ne yapacağınızdan emin değil misiniz?** Claude Code'da veya Cursor'da `/help` yazın — AI sizi durumunuza uygun komuta yönlendirir.
+> **Projeye yeni misiniz veya ne yapacağınızdan emin değil misiniz?** Claude Code'da veya Grok Build içinde `/help` yazın — AI sizi durumunuza uygun komuta yönlendirir.
 
 ### Zaten bir reponuz mu var?
 
@@ -107,7 +107,7 @@ Adım adım anlatım — çakışmalar, `AGENTS.md`/`CLAUDE.md`, CI, monorepo'la
 │   ├── initium.json                   # Bu projenin hangi Initium sürümünü baz aldığını takip eder
 │   ├── scripts/                       # Initium yaşam döngüsü betikleri (setup, sync, validate)
 │   ├── docker/                        # Konteynerleştirilmiş ajan çalışma ortamı
-│   │   ├── Dockerfile                 # Node 22 + Claude Code/Cursor CLI + git + cron
+│   │   ├── Dockerfile                 # Node 22 + Claude Code/Grok Build CLI + git + cron
 │   │   ├── docker-compose.yml         # Tüm ortam değişkenleriyle servis tanımı
 │   │   ├── entrypoint.sh              # Başlangıç: repo klon, araç katmanı, cron
 │   │   ├── groom-runner.sh            # Cron yükü: git pull → /groom → git push
@@ -150,7 +150,7 @@ Adım adım anlatım — çakışmalar, `AGENTS.md`/`CLAUDE.md`, CI, monorepo'la
 │   └── hooks/                          # Olay tetikleyicileri (post-write, audit-log, on-stop)
 │
 ├── .cursor/
-│   ├── prompts/                        # Cursor prompt dosyaları — Claude komutlarının aynısı
+│   ├── prompts/                        # Grok Build prompt dosyaları — Claude komutlarının aynısı
 │   ├── rules/
 │   │   ├── 00-project-overview.mdc    # ← DÜZENLE — her zaman yüklenir
 │   │   └── 01 … 05-security.mdc       # Temel kurallar (OWASP her zaman yüklü)
@@ -318,7 +318,7 @@ JIRA / Linear / GitHub İssue'ları
     ▼ Issue tracker: Tamamlandı ✓ · Audit kaydı yazıldı
 ```
 
-**Güvenlik:** kalıcı durum (kesintide kaldığı yerden devam) · kill switch (`touch .agent/STOP`) · korunan yollar · JSONL audit izi · Claude Code, Cursor, OpenCode ve git'te her komut, dosya okuma ve commit öncesinde uygulanan [global guardrail'ler](.initium/docs/guardrails.md) · harness destekliyorsa `/loop` fazları (ve `/review`, `/qa`, `/security-audit`) için [subagent'ler](.initium/docs/agent/subagents.md)
+**Güvenlik:** kalıcı durum (kesintide kaldığı yerden devam) · kill switch (`touch .agent/STOP`) · korunan yollar · JSONL audit izi · Claude Code, Grok Build, OpenCode ve git'te her komut, dosya okuma ve commit öncesinde uygulanan [global guardrail'ler](.initium/docs/guardrails.md) · harness destekliyorsa `/loop` fazları (ve `/review`, `/qa`, `/security-audit`) için [subagent'ler](.initium/docs/agent/subagents.md)
 
 **İnsan yanıt komutları** (GitHub issue veya JIRA ticket'ına yorum ekle):
 `AGENT_RESUME` · `AGENT_APPROVE_DESIGN` · `AGENT_APPROVE_DEPLOY` · `AGENT_CLARIFY: <metin>` · `AGENT_SKIP_TASK` · `AGENT_REASSIGN` · `AGENT_ABANDON`
@@ -355,7 +355,7 @@ Sürümü `.env` içinde `INITIUM_IMAGE=ghcr.io/mehmet-yildirim/initium-agent:<s
 | Değer | CLI | Çalıştırma biçimi | Kural kaynağı |
 |-------|-----|-------------------|---------------|
 | `claude` | Claude Code | `/groom` slash komutu | `.claude/commands/` |
-| `cursor` | Cursor CLI | `groom.md` içeriği prompt olarak iletilir | `.cursor/rules/` |
+| `cursor` | Grok Build CLI | `groom.md` içeriği prompt olarak iletilir | `.cursor/rules/` |
 
 **Desteklenen AI sağlayıcıları** — ortam değişkenlerinden biri seçilir:
 
@@ -375,7 +375,7 @@ Tam kurulum kılavuzu: [.initium/docs/agent/docker-agent.md](.initium/docs/agent
 
 ## Dil ve Framework Becerileri
 
-Beceriler açık [Agent Skills](https://agentskills.io) formatındadır. Claude Code, Cursor ve OpenCode bunları `.claude/skills/` dizininden ihtiyaç anında yükler (kullanılana kadar yalnızca açıklama bağlamda yer tutar). Continue için üretilen kuralı `.continue/config.yaml` dosyasında yorumdan çıkarman gerekir.
+Beceriler açık [Agent Skills](https://agentskills.io) formatındadır. Claude Code, Grok Build ve OpenCode bunları `.claude/skills/` dizininden ihtiyaç anında yükler (kullanılana kadar yalnızca açıklama bağlamda yer tutar). Continue için üretilen kuralı `.continue/config.yaml` dosyasında yorumdan çıkarman gerekir.
 
 | Kategori | Beceriler |
 |----------|-----------|

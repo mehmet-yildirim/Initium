@@ -2,7 +2,7 @@
 
 > **CUSTOMIZE THIS FILE.** Replace all `TODO` sections with project-specific information.
 >
-> This is the single source of project instructions for every agent (Claude Code, Cursor,
+> This is the single source of project instructions for every agent (Claude Code, Grok Build,
 > OpenCode, Codex, Copilot, Gemini CLI). `CLAUDE.md` only imports this file — do not add
 > content there, or Claude Code and OpenCode will follow different rules.
 

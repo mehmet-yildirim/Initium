@@ -1,5 +1,5 @@
 Create, update, or list project skills in the Agent Skills format (`SKILL.md`).
-Skills live in `.claude/skills/<name>/SKILL.md` and are loaded natively by Claude Code, Cursor,
+Skills live in `.claude/skills/<name>/SKILL.md` and are loaded natively by Claude Code, Grok Build,
 and OpenCode. Only the `name` and `description` are always in context; the body loads on demand,
 so a precise description matters more than anything else in the file.
 
