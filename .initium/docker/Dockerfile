@@ -39,11 +39,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN npm install -g @anthropic-ai/claude-code
 
 # ---------------------------------------------------------------------------
-# Cursor CLI  (AGENT_CLI=cursor)
-# Installs to ~/.cursor/bin/cursor; symlinked to /usr/local/bin for PATH access.
+# Cursor / Grok Build CLI  (AGENT_CLI=cursor)
+# Installer picks linux/x64 or linux/arm64 from uname -m (works under buildx).
+# Symlink whichever binary path the installer currently uses into PATH.
 # ---------------------------------------------------------------------------
 RUN curl -fsSL https://cursor.com/install | bash \
-    && ln -sf "${HOME}/.cursor/bin/cursor" /usr/local/bin/cursor
+    && if [ -x "${HOME}/.cursor/bin/cursor" ]; then \
+         ln -sf "${HOME}/.cursor/bin/cursor" /usr/local/bin/cursor; \
+       elif [ -x "${HOME}/.local/bin/cursor-agent" ]; then \
+         ln -sf "${HOME}/.local/bin/cursor-agent" /usr/local/bin/cursor; \
+       elif [ -x "${HOME}/.local/bin/agent" ]; then \
+         ln -sf "${HOME}/.local/bin/agent" /usr/local/bin/cursor; \
+       else \
+         echo "ERROR: Cursor CLI binary not found after install" >&2; \
+         exit 1; \
+       fi
 
 # ---------------------------------------------------------------------------
 # Initium runtime layout

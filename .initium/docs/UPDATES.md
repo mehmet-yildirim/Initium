@@ -20,6 +20,32 @@ See [sync-guide.md](sync-guide.md) for the full guide, and
 
 ---
 
+## v1.7.9 — Multi-arch agent image (amd64 + arm64)
+
+**Date:** 2026-12-07
+**Commit:** (set by release)
+**Severity:** PATCH (release tooling / image)
+
+### Why
+- GHCR `initium-agent` was published as `linux/amd64` only. Apple Silicon and other
+  `linux/arm64` hosts failed with `no matching manifest for linux/arm64/v8`.
+
+### Updated Files (skeleton-owned — auto-applied)
+- `.github/workflows/release-image.yml` — QEMU + `platforms: linux/amd64,linux/arm64`
+- `.initium/docker/Dockerfile` — resolve Cursor/Grok Build CLI symlink for current installer paths
+
+### Migration
+Pull **v1.7.9** (or `latest` after this release). On arm64:
+
+```bash
+docker pull ghcr.io/mehmet-yildirim/initium-agent:1.7.9
+docker compose up -d
+```
+
+No project file changes required beyond syncing the workflow/Dockerfile if you rebuild the image yourself.
+
+---
+
 ## v1.7.8 — Rename Cursor to Grok Build in current docs
 
 **Date:** 2026-12-07

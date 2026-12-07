@@ -51,8 +51,11 @@ docker compose --profile webhook up -d
 # Point Jira at http://<host>:3001/jira-webhook (see jira-server-setup.md § 9.3 for the secret header)
 ```
 
-Pin a version with `INITIUM_IMAGE=ghcr.io/mehmet-yildirim/initium-agent:1.7.0` in `.env`
+Pin a version with `INITIUM_IMAGE=ghcr.io/mehmet-yildirim/initium-agent:1.7.9` in `.env`
 (or pass that image to `docker run`). `latest` moves with each Initium release.
+
+Published tags are **multi-arch** (`linux/amd64` and `linux/arm64`) from v1.7.9 onward.
+Apple Silicon Macs and arm64 servers pull the matching manifest automatically.
 
 If the GHCR package is still private (first publish): `docker login ghcr.io` with a PAT that
 has `read:packages`, then Packages → `initium-agent` → visibility **Public**.
