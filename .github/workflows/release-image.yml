@@ -33,7 +33,7 @@ jobs:
     name: Build, push, attest, sign
     if: github.repository == 'mehmet-yildirim/Initium' || vars.INITIUM_PUBLISH_IMAGE == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     permissions:
       contents: write
       packages: write
@@ -72,6 +72,11 @@ jobs:
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
+      # Emulate arm64 on the amd64 runner so buildx can produce a multi-arch manifest.
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
@@ -98,7 +103,7 @@ jobs:
           context: .
           file: .initium/docker/Dockerfile
           push: true
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           sbom: true
@@ -150,7 +155,7 @@ jobs:
             echo "docker pull ${IMAGE}@${DIGEST}"
             echo '```'
             echo ""
-            echo "linux/amd64. Verify: \`gh attestation verify oci://${IMAGE}@${DIGEST} --repo ${REPO}\`"
+            echo "Multi-arch: \`linux/amd64\` and \`linux/arm64\`. Verify: \`gh attestation verify oci://${IMAGE}@${DIGEST} --repo ${REPO}\`"
             echo ""
             echo "Guide: \`.initium/docs/agent/docker-agent.md\`"
           } > "$notes_file"
