@@ -7,7 +7,7 @@ structured return. Isolation matters most in autonomous mode (`/loop`, `/groom` 
 design, implementation, and review.
 
 Specialist definitions live in `.claude/agents/initium-*.md`. Claude Code loads
-them natively. Cursor, OpenCode, and other harnesses spawn their Task / Agent
+them natively. Grok Build, OpenCode, and other harnesses spawn their Task / Agent
 tool with that file as the system prompt (or the matching custom agent name when
 the harness lists it).
 
@@ -93,10 +93,10 @@ line disclosing the substitution, then the full workflow.
 **Claude Code.** `Task` with `subagent_type` equal to the agent's `name:`
 frontmatter. `--dangerously-skip-permissions` does not skip Initium guardrails.
 
-**Cursor.** If a custom agent with that name is listed, use it. Otherwise spawn
+**Grok Build.** If a custom agent with that name is listed, use it. Otherwise spawn
 `generalPurpose` (or the closest isolated type) and put the agent file at the
 top of the prompt. Do not use `bugbot` or `security-review` unless the user
-asked for those Cursor products by name — Initium's `initium-security` follows
+asked for those Grok Build products by name — Initium's `initium-security` follows
 `/security-audit`.
 
 **OpenCode.** Use the plugin/task equivalent with the same prompt packet.

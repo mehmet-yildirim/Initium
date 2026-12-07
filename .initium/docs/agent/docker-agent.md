@@ -132,10 +132,10 @@ Derived projects: the publish workflow is a no-op unless `INITIUM_PUBLISH_IMAGE=
 | Value | CLI | How /groom is invoked | Reads rules from |
 |-------|-----|-----------------------|-----------------|
 | `claude` | Claude Code | `claude --dangerously-skip-permissions -p "/groom"` | `.claude/commands/` |
-| `cursor` | Cursor CLI | `cursor --print --force "$(cat .claude/commands/groom.md)"` | `.cursor/rules/` |
+| `cursor` | Grok Build CLI | `cursor --print --force "$(cat .claude/commands/groom.md)"` | `.cursor/rules/` |
 | `opencode` | OpenCode CLI | `opencode run "/groom"` | `.opencode/commands/` + `opencode.json` |
 
-> Claude Code and Cursor CLI are installed in the default image. OpenCode is supported when the `opencode` binary is available (custom image or host install). Switch with `AGENT_CLI` — no rebuild required for claude/cursor.
+> Claude Code and Grok Build CLI are installed in the default image. OpenCode is supported when the `opencode` binary is available (custom image or host install). Switch with `AGENT_CLI` — no rebuild required for claude/cursor.
 
 ### AI Provider — choose one
 
@@ -201,7 +201,7 @@ And set `GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/gcp-key.json` in the enviro
 
 | Variable | Description |
 |----------|-------------|
-| `CURSOR_API_KEY` | Cursor API key — authenticates the Cursor CLI when `AGENT_CLI=cursor`; otherwise passed through to workspace tooling that uses it. |
+| `CURSOR_API_KEY` | Grok Build API key — authenticates the Grok Build CLI when `AGENT_CLI=cursor`; otherwise passed through to workspace tooling that uses it. |
 
 ### Schedule (`agent` service)
 

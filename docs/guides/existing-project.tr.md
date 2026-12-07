@@ -7,7 +7,7 @@ komutları, kurallar, skill'ler, ajan dokümanları) sıfırdan başlamadan alma
 içindir. Yeni bir proje için Initium'u klonlayın: bkz. [onboarding.tr.md](onboarding.tr.md).
 
 **Süre:** 30–60 dakika; çoğu, Initium'un önerdiklerini gözden geçirmekle geçer.
-**Gereksinimler:** git, bash (Windows'ta PowerShell) ve Initium **v1.7.7 veya üzeri** — daha
+**Gereksinimler:** git, bash (Windows'ta PowerShell) ve Initium **v1.7.8 veya üzeri** — daha
 eski `sync.sh` sürümleri ilk senkronizasyonda mevcut dosyaların üzerine yazar.
 
 ---
@@ -52,7 +52,7 @@ git checkout -b chore/adopt-initium
 yükleyin. En güncel sürümü [releases sayfasından](https://github.com/mehmet-yildirim/Initium/releases) seçin.
 
 ```bash
-INITIUM_TAG=v1.7.7               # en güncel sürüm, v1.7.7 veya üzeri
+INITIUM_TAG=v1.7.8               # en güncel sürüm, v1.7.8 veya üzeri
 git remote add skeleton https://github.com/mehmet-yildirim/Initium.git
 git fetch --no-tags skeleton "+refs/tags/$INITIUM_TAG:refs/initium/$INITIUM_TAG"
 git restore --source="refs/initium/$INITIUM_TAG" --worktree -- .initium/
@@ -61,7 +61,7 @@ git restore --source="refs/initium/$INITIUM_TAG" --worktree -- .initium/
 Windows (PowerShell):
 
 ```powershell
-$InitiumTag = 'v1.7.7'
+$InitiumTag = 'v1.7.8'
 git remote add skeleton https://github.com/mehmet-yildirim/Initium.git
 git fetch --no-tags skeleton "+refs/tags/${InitiumTag}:refs/initium/${InitiumTag}"
 git restore --source="refs/initium/$InitiumTag" --worktree -- .initium/
@@ -92,7 +92,7 @@ bash .initium/scripts/sync.sh --ref "$INITIUM_TAG" --dry-run    # her ekleme / k
 bash .initium/scripts/sync.sh --ref "$INITIUM_TAG"              # uygular; merge_required dosyaları tek tek sorar
 ```
 
-Windows: `.initium\scripts\sync.cmd --ref v1.7.7 --dry-run`, ardından `--dry-run` olmadan.
+Windows: `.initium\scripts\sync.cmd --ref v1.7.8 --dry-run`, ardından `--dry-run` olmadan.
 
 Zaten var olan `merge_required` dosyalar için etkileşimli senkronizasyon farkı gösterir ve `a`
 (Initium sürümüyle üzerine yaz), `s` (atla — varsayılan) ya da `o` (ikisini `$VISUAL` ile aç)
@@ -154,7 +154,7 @@ Bunlar önceden var olan ve atlanan `merge_required` dosyalardır:
 
 ## Adım 6 — `AGENTS.md` ve `CLAUDE.md` Dosyalarını Uzlaştırın
 
-Initium tüm ajanları tek bir talimat dosyasında toplar: Cursor, OpenCode, Codex, Copilot ve
+Initium tüm ajanları tek bir talimat dosyasında toplar: Grok Build, OpenCode, Codex, Copilot ve
 Gemini CLI'ın doğrudan okuduğu `AGENTS.md`. `CLAUDE.md` yalnızca onu içe aktarır.
 
 | Sizde olan | Yapılacak |
@@ -187,7 +187,7 @@ Reponuzda aynı yolda bir dosya yoksa senkronizasyon şunları ekledi:
 
 ## Adım 8 — Projeyi `/init` ile Tanımlayın
 
-Repoyu Claude Code'da (ya da Cursor / OpenCode'da) açıp çalıştırın:
+Repoyu Claude Code'da (ya da Grok Build / OpenCode'da) açıp çalıştırın:
 
 ```
 /init

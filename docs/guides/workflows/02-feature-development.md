@@ -116,7 +116,7 @@ reports "All tasks complete" — move on to `/qa`.
 - Give AI one task at a time — not the entire feature at once
 - After each generated file, read every line. Do not merge code you don't understand.
 - If AI goes off-track (wrong pattern, unnecessary abstraction): stop and correct immediately
-- Use `@filename` in Cursor / Continue to provide context from related files
+- Use `@filename` in Grok Build / Continue to provide context from related files
 - If `codegraph.enabled` is `true`, `/implement` locates affected symbols through the code graph
   first; use `/codegraph impact <symbol>` yourself before changing widely used code
 - Stack-specific conventions come from skills in `.claude/skills/` (loaded automatically when the

@@ -15,7 +15,7 @@ container ([docker-agent.md](agent/docker-agent.md)) with least-privilege tokens
 | Layer | File | Checks |
 |-------|------|--------|
 | Claude Code | `.claude/hooks/guardrails.mjs` (`PreToolUse` in `.claude/settings.json`) | Bash, Read/Grep/Glob/LS, Write/Edit/MultiEdit/NotebookEdit |
-| Cursor | `.cursor/hooks/guardrails.mjs` (`.cursor/hooks.json`) | `beforeShellExecution`, `beforeReadFile`, `preToolUse` for Write/Delete |
+| Grok Build | `.cursor/hooks/guardrails.mjs` (`.cursor/hooks.json`) | `beforeShellExecution`, `beforeReadFile`, `preToolUse` for Write/Delete |
 | OpenCode | `.opencode/plugins/initium-guardrails.js` (auto-loaded) | bash, read/grep/glob/list, write/edit/patch |
 | Git | `.githooks/pre-commit` → `.initium/guardrails/pre-commit.mjs` | staged files and added lines — applies to humans and every tool |
 
@@ -50,7 +50,7 @@ The Docker services, `groom-runner.sh`, and the webhook receiver set autonomous 
 themselves; the systemd examples in [jira-server-setup.md](agent/jira-server-setup.md) set it
 with `Environment=INITIUM_AGENT_MODE=autonomous`. Set it for any other unattended runner.
 
-"Ask" means: Claude Code shows its permission prompt; Cursor asks for shell commands. Cursor
+"Ask" means: Claude Code shows its permission prompt; Grok Build asks for shell commands. Grok Build
 cannot ask for file writes and OpenCode cannot ask at all, so there an interactive "ask" is
 allowed and recorded in the audit log.
 
@@ -152,10 +152,10 @@ pre-commit:
 
 ## Troubleshooting
 
-**Cursor blocks every tool with "command not found: node".** Cursor launched from the Dock
+**Grok Build blocks every tool with "command not found: node".** Grok Build launched from the Dock
 does not inherit your shell `PATH`. The hooks run through `.initium/guardrails/node.sh`, which
 probes nvm, Volta, Homebrew, mise, and asdf; if Node lives elsewhere, set `INITIUM_NODE` in the
-environment Cursor starts with.
+environment Grok Build starts with.
 
 **A legitimate command is blocked.** Check the rule in the message or the audit log. Rules from
 `agent.config.yaml` can be narrowed there; baseline rules are intentional — run the command

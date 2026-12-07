@@ -35,7 +35,7 @@ accepted under the project's [MIT License](LICENSE).
 | Area | Location | Notes |
 |------|----------|------|
 | Skills | `.claude/skills/<name>/SKILL.md` | Single source; Continue rules are generated (see below) |
-| Base rules | `.cursor/rules/*.mdc`, `.continue/rules/*.md` | Keep Cursor and Continue in sync |
+| Base rules | `.cursor/rules/*.mdc`, `.continue/rules/*.md` | Keep Grok Build and Continue in sync |
 | Prompts / Commands | `.cursor/prompts/`, `.claude/commands/` | Slash commands; `.opencode/commands/` is generated |
 | Docs | `docs/` | Architecture, workflows, agent, context |
 | Scripts | `scripts/` | setup, init, validate-ai-config (sh, ps1, bat) |
@@ -44,7 +44,7 @@ accepted under the project's [MIT License](LICENSE).
 ## Skill Format (Critical)
 
 Skills follow the [Agent Skills](https://agentskills.io) open format and live in exactly one
-place: `.claude/skills/<name>/SKILL.md`. Claude Code, Cursor, and OpenCode read that folder
+place: `.claude/skills/<name>/SKILL.md`. Claude Code, Grok Build, and OpenCode read that folder
 natively; do not duplicate skills into `.agents/skills/` or `.cursor/rules/`.
 
 Frontmatter rules (enforced by `.initium/scripts/sync-skills.mjs`):

@@ -13,7 +13,7 @@ Before you start:
 - [ ] TODO: List required tools (e.g., Node.js 22+, Docker, Git, etc.)
 - [ ] TODO: Access to required services (e.g., AWS account, database, secrets)
 - [ ] Git configured with your work email: `git config --global user.email "you@company.com"`
-- [ ] An AI coding tool: [Cursor](https://cursor.com), [VS Code + Continue](https://continue.dev), [Claude Code](https://claude.ai/code), or [OpenCode](https://opencode.ai)
+- [ ] An AI coding tool: [Grok Build](https://grok.com/build), [VS Code + Continue](https://continue.dev), [Claude Code](https://claude.ai/code), or [OpenCode](https://opencode.ai)
 
 ---
 
@@ -115,7 +115,7 @@ curl -fsSL https://claude.ai/install.sh | bash      # Windows PowerShell: irm ht
 claude
 ```
 
-All 40 custom commands (type `/` to see them; the same names work in Cursor and OpenCode):
+All 40 custom commands (type `/` to see them; the same names work in Grok Build and OpenCode):
 
 ```
 # --- Help & setup (start here if you're unsure) ---
@@ -181,14 +181,14 @@ All 40 custom commands (type `/` to see them; the same names work in Cursor and 
 
 Full reference with arguments and modes: [`docs/guides/ai-workflow.md`](ai-workflow.md#all-commands--quick-reference).
 
-### Cursor
+### Grok Build
 
-1. Open the project folder in Cursor
+1. Open the project folder in Grok Build
 2. Rules in `.cursor/rules/` load automatically by file type (no action needed)
 3. Skills in `.claude/skills/` load on demand when a task or open file matches their description or `paths`
-4. Slash commands from `.claude/commands/` work directly in Cursor — type `/` to see the full list
+4. Slash commands from `.claude/commands/` work directly in Grok Build — type `/` to see the full list
 5. Enable MCP servers: edit `.cursor/mcp.json`, remove `"disabled": true`, set env vars in `.env`
-6. Sign in to Cursor — a provider API key is only needed if you bring your own (Settings → Models)
+6. Sign in to Grok Build — a provider API key is only needed if you bring your own (Settings → Models)
 
 ### Continue (VS Code / JetBrains)
 
@@ -203,7 +203,7 @@ Full reference with arguments and modes: [`docs/guides/ai-workflow.md`](ai-workf
 1. Install [OpenCode](https://opencode.ai/docs/) and open this repo as the project directory
 2. OpenCode reads `AGENTS.md` and `.claude/skills/` natively; `opencode.json` adds `.cursor/rules/` as instructions
 3. All Initium slash commands live in `.opencode/commands/` (mirrors `.claude/commands/`)
-4. In the TUI, run `/help`, `/goal`, `/implement`, etc. — same names as Claude Code and Cursor
+4. In the TUI, run `/help`, `/goal`, `/implement`, etc. — same names as Claude Code and Grok Build
 5. After editing commands in `.claude/commands/`, refresh mirrors:
 
 ```bash
@@ -376,13 +376,13 @@ In Claude Code, type `/help` and describe your situation in plain language:
 /help what should I do before opening a PR?
 ```
 
-In Cursor, type `/help` in the chat followed by your question — slash commands from `.claude/commands/` work in Cursor directly.
+In Grok Build, type `/help` in the chat followed by your question — slash commands from `.claude/commands/` work in Grok Build directly.
 
 The `/help` command will identify where you are in the workflow, map your question to the right command(s), and give you a clear next step — without writing any code.
 
 | Need | Resource |
 |------|---------|
-| Don't know what to do | `/help` in Claude Code or Cursor |
+| Don't know what to do | `/help` in Claude Code or Grok Build |
 | Project questions | `#<channel>` on Slack / Teams |
 | AI workflow guidance | [`docs/guides/ai-workflow.md`](ai-workflow.md) |
 | Autonomous agent issues | [`.initium/docs/agent/escalation-protocol.md`](../../.initium/docs/agent/escalation-protocol.md) |

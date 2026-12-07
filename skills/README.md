@@ -17,12 +17,12 @@ globs is involved (progressive disclosure — no token cost for unused skills).
 | Tool | How skills activate |
 |------|-------------------|
 | **Claude Code** | Native — reads `.claude/skills/`; also invocable as `/<skill-name>` |
-| **Cursor** | Native — reads `.claude/skills/` (also `.agents/skills/`, `.cursor/skills/`) |
+| **Grok Build** | Native — reads `.claude/skills/` (also `.agents/skills/`, `.cursor/skills/`) |
 | **OpenCode** | Native — reads `.claude/skills/` via its `skill` tool |
 | **Codex / Copilot / Gemini CLI** | Via `AGENTS.md`, which points agents to `.claude/skills/<name>/SKILL.md` |
 | **Continue** | Generated rules in `.continue/rules/skills/*.md`, activated in `.continue/config.yaml` |
 
-> Do not copy skills into `.agents/skills/` as well — Cursor and OpenCode read both
+> Do not copy skills into `.agents/skills/` as well — Grok Build and OpenCode read both
 > locations and would load every skill twice.
 
 ## Available Skills

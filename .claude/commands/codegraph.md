@@ -14,7 +14,7 @@ Default when no argument is given: `status`.
 
 1. Branch check: config changes go on a `chore/` branch.
 2. Install the provider once per machine (it auto-configures detected clients — Claude Code,
-   Cursor, OpenCode — and needs no API key):
+   Grok Build, OpenCode — and needs no API key):
    ```bash
    curl -fsSL https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/install.sh | bash
    # or: npm install -g codebase-memory-mcp
@@ -22,7 +22,7 @@ Default when no argument is given: `status`.
    ```
    Tell the developer to review the installer before piping it to a shell, and to restart
    their agent session after installation.
-   Cursor/OpenCode launch the server via `sh .initium/scripts/npx.sh` (not bare `npx`) so
+   Grok Build/OpenCode launch the server via `sh .initium/scripts/npx.sh` (not bare `npx`) so
    GUI-launched editors without a login-shell `PATH` still find Node. If logs still show
    `npx.sh: npx/Node.js not found`, set an absolute path in `.cursor/mcp.json`:
    ```json
